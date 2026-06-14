@@ -1,5 +1,15 @@
 # Specification Summary
 
+## install.sh
+
+リポジトリルートの `install.sh` は、実行時のカレントディレクトリではなくスクリプト自身の位置を基準に `hooks/` の絶対パスを解決し、`git config --global core.hooksPath` に設定する。
+
+実行前に Git コマンドと `hooks/` ディレクトリの存在を確認する。設定後は `core.hooksPath` を再取得して期待値と一致することを検証し、設定されたパスを標準出力へ表示する。不足または不一致がある場合はエラーメッセージを標準エラーへ出力し、終了コード `1` で終了する。
+
+根拠: `install.sh:5-24`
+
+---
+
 ## check-sensitive.py
 
 エントリポイント: `scripts/check-sensitive/check-sensitive.py`

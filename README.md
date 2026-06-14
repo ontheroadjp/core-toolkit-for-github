@@ -21,10 +21,11 @@ Each script lives in its own directory under `scripts/` with a dedicated README.
 To apply all hooks globally across every repository on your machine:
 
 ```bash
-git config --global core.hooksPath /path/to/github-kit/hooks
+./install.sh
 ```
 
-Replace `/path/to/github-kit` with the path where you cloned this repository.
+The installer resolves this repository's `hooks/` directory and sets its absolute
+path as the global `core.hooksPath`.
 
 To verify:
 

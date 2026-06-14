@@ -11,7 +11,7 @@
     "scan_standalone": "python3 scripts/check-sensitive/check-sensitive.py",
     "scan_recursive": "python3 scripts/check-sensitive/check-sensitive.py -r [directory]",
     "scan_files": "python3 scripts/check-sensitive/check-sensitive.py --files [file...]",
-    "install_global_hooks": "git config --global core.hooksPath /path/to/github-tool-kit/hooks",
+    "install_global_hooks": "./install.sh",
     "verify_hooks": "git config --global core.hooksPath",
     "uninstall_global_hooks": "git config --global --unset core.hooksPath"
   },

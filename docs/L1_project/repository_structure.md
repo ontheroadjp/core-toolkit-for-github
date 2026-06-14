@@ -2,6 +2,7 @@
 
 ```
 github-tool-kit/
+├── install.sh                      # グローバルフックを設定するインストーラー
 ├── hooks/                          # Git フック（core.hooksPath で参照）
 │   ├── pre-commit                  # コミット前: check-sensitive.py を実行
 │   ├── pre-push                    # push 前: WIP コミットをブロック
@@ -13,6 +14,9 @@ github-tool-kit/
 │       ├── .check-sensitive-ignore # スキャン除外パターン定義
 │       └── README.md               # check-sensitive の仕様・gitleaks 比較
 │
+├── tests/
+│   └── install.sh                  # インストーラーの隔離テスト
+│
 ├── .claude/
 │   └── settings.local.json         # Claude Code 許可設定（gitignore 対象）
 │
@@ -21,6 +25,11 @@ github-tool-kit/
 ```
 
 ## 各ディレクトリの責務
+
+### `install.sh`
+スクリプト自身の位置から `hooks/` の絶対パスを解決し、グローバルの `core.hooksPath` に設定する。Git と `hooks/` の存在確認、および設定後の値の検証を行う。
+
+根拠: `install.sh:9-24`
 
 ### `hooks/`
 git の `core.hooksPath` に設定するフック本体。フック自体はロジックを持たず、`scripts/` 以下のスクリプトを呼び出す薄いラッパーとなっている。
@@ -31,6 +40,11 @@ git の `core.hooksPath` に設定するフック本体。フック自体はロ�
 フックから独立したスタンドアロンスクリプト。`--files` オプションで pre-commit フックから呼ばれる他、手動での任意ディレクトリスキャンにも対応する。
 
 根拠: `scripts/check-sensitive/check-sensitive.py:217-235`
+
+### `tests/`
+実ユーザーのグローバル Git 設定を変更しないよう、`GIT_CONFIG_GLOBAL` を一時ファイルへ向けてインストーラーを検証する。
+
+根拠: `tests/install.sh:19-35`
 
 ### `.check-sensitive-ignore`
 `fnmatch` 形式のグロブパターン。スキャナ自身（`check-sensitive.py`）と `*.example` がデフォルトで登録済み。
