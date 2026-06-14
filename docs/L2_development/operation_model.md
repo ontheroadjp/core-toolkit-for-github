@@ -6,14 +6,19 @@
 # 1. このリポジトリをクローン
 git clone https://github.com/ontheroadjp/github-tool-kit.git
 
-# 2. グローバルフックパスを設定
-git config --global core.hooksPath /path/to/github-tool-kit/hooks
+# 2. クローン先へ移動
+cd github-tool-kit
 
-# 3. 設定確認
+# 3. グローバルフックパスを設定
+./install.sh
+
+# 4. 設定確認
 git config --global core.hooksPath
 ```
 
-根拠: `README.md:19-37`
+`install.sh` は実行位置に依存せず、スクリプト自身と同じリポジトリの `hooks/` を絶対パスに解決して設定する。
+
+根拠: `README.md:19-38`, `install.sh:11-24`
 
 ## 要件
 
@@ -49,4 +54,15 @@ git config --global --unset core.hooksPath
 
 ## ビルド・テスト
 
-現時点では未定義。スクリプトはインタプリタ言語（Bash/Python）のため、ビルドステップは存在しない。テストスイートも未設定。
+スクリプトはインタプリタ言語（Shell/Python）のため、ビルドステップは存在しない。
+
+インストーラーの構文チェックとテスト:
+
+```bash
+sh -n install.sh tests/install.sh
+./tests/install.sh
+```
+
+テストは `GIT_CONFIG_GLOBAL` を一時ファイルへ向けるため、実ユーザーのグローバル Git 設定を変更しない。
+
+根拠: `tests/install.sh:19-35`
