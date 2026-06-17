@@ -40,7 +40,7 @@ python3 check-sensitive.py --files file1 [file2 ...]
 | SaaS/クラウドキー | Google, Slack, Stripe, SendGrid, OpenAI, Anthropic, npm, PyPI, DigitalOcean, Twilio, Telegram, Discord |
 | 接続文字列 | DB URL（postgres/mysql/mongodb/redis/amqp）, Basic auth URL, Azure |
 | GCP | サービスアカウント秘密鍵 |
-| センシティブパス | `/home/`, `/etc/`, Windows 絶対パス 等 |
+| センシティブパス | ホームディレクトリパス（`/home/<username>`, `/Users/<username>`, `/root/`）, Windows 絶対パス 等 |
 | PII | メールアドレス, ドメイン名, JP 電話番号, マイナンバー, クレジットカード番号 |
 
 根拠: `check-sensitive.py:21-60`
