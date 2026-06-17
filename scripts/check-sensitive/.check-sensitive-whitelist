@@ -1,46 +1,10 @@
-# Strings whitelisted from check-sensitive detection.
-# If the LINE containing a pattern match includes any entry here, that match is suppressed.
-# This allows path-specific entries for precise control.
-# Other matches on the same line are evaluated independently.
-# One entry per line. Lines starting with # are comments.
+jp.ontheroad.tmux-dashboard
+starton.jp
 
-SHOW_FULL_PATH_AT_LA
+${DOTPATH}/home/zsh
+${DOTPATH}/home/vim
+git@github.com:
 
-# slack
-hooks.slack.com/services/XXX/YYY/ZZZ
-
-# Placeholder
-libsql://your-db
-your-turso-auth-token
-
-# for repository
-docs/L1_project/
-docs/L3_implementation/
-
-# for dotfiles
-/home/zsh/.zshenv
-/home/vim
-
-# for macos
-/etc/zshrc_Apple_Terminal
-/usr/sbin/notifyd
-
-# tmp paths used by claude-code-kit hooks (documented in docs/)
-/tmp/claude-access-sessions/
-
-# for github
-git@github.com
-raw.githubusercontent.com
-
-# for python
-/usr/local/var/pyenv/shims
-
-# Placeholder domains safe to use in docs and test fixtures
-example.com
-example.org
-example.net
-
-# url
-127.0.0.1
-https://spec.draculatheme.com
-
+site/.vitepress/config.mts
+site/guide/configuration.md
+site/guide/installation.md

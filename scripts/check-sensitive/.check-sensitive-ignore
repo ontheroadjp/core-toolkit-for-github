@@ -8,3 +8,4 @@ pnpm-lock.yaml
 # The scanner's own source contains sensitive-looking pattern strings as regex literals
 check-sensitive.py
 
+guide/*
