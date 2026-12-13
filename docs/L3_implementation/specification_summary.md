@@ -6,7 +6,19 @@
 
 実行前に Git コマンドと `hooks/` ディレクトリの存在を確認する。設定後は `core.hooksPath` を再取得して期待値と一致することを検証し、設定されたパスを標準出力へ表示する。不足または不一致がある場合はエラーメッセージを標準エラーへ出力し、終了コード `1` で終了する。
 
-根拠: `install.sh:5-24`
+フック設定の検証後に `scripts/install-delta/install-delta.sh` を実行する。初回も再実行時も同じ `core.hooksPath` を設定する。
+
+根拠: `install.sh`
+
+---
+
+## install-delta.sh
+
+`delta` が未導入で apt を使える Linux では `Install delta? [y/N]` と表示する。小文字の `y` を入力した場合だけ `git-delta` をインストールする。未回答、拒否、または apt によるインストールの対象外であれば、Git の delta 設定もスキップする。
+
+`delta` が導入済みの場合とインストールに成功した場合は、グローバル Git 設定に `core.pager=delta`、`interactive.diffFilter=delta --color-only`、`delta.navigate=true`、`delta.side-by-side=true`、`delta.line-numbers=true` を保存する。各キーの既存値を置き換えるため、再実行で値は増えない。
+
+根拠: `scripts/install-delta/install-delta.sh`
 
 ---
 

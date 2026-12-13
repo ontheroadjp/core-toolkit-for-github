@@ -9,6 +9,7 @@ Each script lives in its own directory under `scripts/` with a dedicated README.
 | Script | Description |
 |---|---|
 | [check-sensitive](scripts/check-sensitive/) | Detect secrets, credentials, and sensitive data before committing |
+| [install-delta](scripts/install-delta/install-delta.sh) | Optionally install delta and configure it as Git's pager |
 
 ## Hooks
 
@@ -26,6 +27,14 @@ To apply all hooks globally across every repository on your machine:
 
 The installer resolves this repository's `hooks/` directory and sets its absolute
 path as the global `core.hooksPath`.
+
+It then runs the delta installer. If delta is missing on a Linux system with
+apt, enter `y` at `Install delta? [y/N]` to install the `git-delta` package.
+The delta installer applies the global Git settings when delta is already
+available or after installation succeeds.
+
+Rerunning from the same checkout sets the same hooks path and delta settings.
+The delta settings replace existing values for the corresponding Git keys.
 
 To verify:
 
