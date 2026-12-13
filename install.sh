@@ -9,7 +9,7 @@ fail() {
 
 command -v git >/dev/null 2>&1 || fail "git is required but was not found"
 
-SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+SCRIPT_DIR=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
 HOOKS_DIR="$SCRIPT_DIR/hooks"
 
 [ -d "$HOOKS_DIR" ] || fail "hooks directory was not found at $HOOKS_DIR"
@@ -22,3 +22,5 @@ CONFIGURED_PATH=$(git config --global --get core.hooksPath)
 
 printf 'Global Git hooks installed.\n'
 printf 'core.hooksPath: %s\n' "$CONFIGURED_PATH"
+
+"$SCRIPT_DIR/scripts/install-delta/install-delta.sh"
