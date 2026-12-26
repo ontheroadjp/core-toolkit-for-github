@@ -35,5 +35,4 @@ python3 scripts/check-sensitive/check-sensitive.py --files scripts/check-sensiti
 
 | 項目 | 理由 | 確認手順 |
 |---|---|---|
-| テストスイートの有無 | `tests/` ディレクトリが存在しない | `find . -name "*.bats" -o -name "test_*.py"` で確認 |
 | CI パイプライン | `.github/` ディレクトリが存在しない | GitHub リポジトリの Actions タブを確認 |

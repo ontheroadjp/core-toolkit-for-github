@@ -1,7 +1,7 @@
 # Repository Structure
 
 ```
-github-tool-kit/
+core-toolkit-for-github/
 ├── install.sh                      # グローバルフックを設定するインストーラー
 ├── hooks/                          # Git フック（core.hooksPath で参照）
 │   ├── pre-commit                  # コミット前: check-sensitive.py を実行

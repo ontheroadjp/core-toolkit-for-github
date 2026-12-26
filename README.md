@@ -1,4 +1,4 @@
-# github-kit
+# core-toolkit-for-github
 
 A growing collection of Git hooks and scripts for everyday GitHub workflows.
 

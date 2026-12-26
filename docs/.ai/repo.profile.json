@@ -1,5 +1,5 @@
 {
-  "repo_id": "ontheroadjp/github-tool-kit",
+  "repo_id": "ontheroadjp/core-toolkit-for-github",
   "package_manager": "unknown",
   "doc_roots": [
     "docs/L0_concept",
@@ -8,6 +8,7 @@
     "docs/L3_implementation"
   ],
   "commands": {
+    "test:ci": "./tests/install.sh </dev/null",
     "scan_standalone": "python3 scripts/check-sensitive/check-sensitive.py",
     "scan_recursive": "python3 scripts/check-sensitive/check-sensitive.py -r [directory]",
     "scan_files": "python3 scripts/check-sensitive/check-sensitive.py --files [file...]",

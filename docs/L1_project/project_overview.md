@@ -13,7 +13,7 @@
 | 言語 | Bash, Python 3.10+ | `README.md:43-44`, `hooks/pre-commit:1`, `scripts/check-sensitive/check-sensitive.py:1` |
 | パッケージマネージャ | なし（外部依存ゼロ） | `scripts/check-sensitive/README.md:62-97` |
 | CI/CD | 未設定 | `.github/` ディレクトリが存在しない |
-| テストフレームワーク | 未設定 | テストファイルが存在しない |
+| テスト | 専用フレームワークなし。シェルスクリプトでインストーラーを検証 | `tests/install.sh` |
 
 ## 実装済み機能
 
@@ -27,7 +27,7 @@
 ## デプロイモデル
 
 ```bash
-git config --global core.hooksPath /path/to/github-tool-kit/hooks
+git config --global core.hooksPath /path/to/core-toolkit-for-github/hooks
 ```
 
 このコマンドにより、マシン上のすべての git リポジトリにフックが適用される。
