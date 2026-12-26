@@ -4,10 +4,10 @@
 
 ```bash
 # 1. このリポジトリをクローン
-git clone https://github.com/ontheroadjp/github-tool-kit.git
+git clone https://github.com/ontheroadjp/core-toolkit-for-github.git
 
 # 2. クローン先へ移動
-cd github-tool-kit
+cd core-toolkit-for-github
 
 # 3. グローバルフックパスを設定
 ./install.sh
