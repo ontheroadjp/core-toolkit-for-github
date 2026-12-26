@@ -1,10 +1,12 @@
-# CLAUDE.md
+# AGENTS.md
 
-このファイルは AI 運用の起点となる情報をまとめる。Claude Code がこのリポジトリで作業する際はここを先に読む。
+このファイルは AI 運用の起点となる情報をまとめる。AI エージェントがこのリポジトリで作業する際はここを先に読む。
 
 ## このリポジトリについて
 
-作業開始時に `README.md` の以下のセクションを読み、リポジトリ固有のコンテキストを把握すること:
+作業開始時は `docs/.ai/repo.profile.json` と `docs/L3_implementation/specification_summary.md`（該当見出しだけの絞り込み読み）でリポジトリ固有のコンテキストを把握すること。
+
+`README.md` は人間向けの入口であり、必読ではない。以下が必要な場合のみ該当セクションを参照する:
 
 - **Scripts / Hooks**: アクティブな機能一覧（スクリプトとフックの対応）
 - **Design Principles**: 守るべき設計制約（外部依存ゼロ、単一リポジトリ管理等）
@@ -14,7 +16,8 @@
 
 - `hooks/`: git の `core.hooksPath` に設定するフック。ロジックは持たず `scripts/` を呼び出す
 - `scripts/check-sensitive/`: 機密情報スキャナ本体（Python 3.10+）
-- ビルドステップなし。テストスイートなし。CI 未設定
+- `tests/install.sh`: インストーラーの隔離テスト（実行: `./tests/install.sh`）。それ以外の自動テストはない
+- ビルドステップなし。CI 未設定
 
 詳細: `docs/L1_project/repository_structure.md`
 
@@ -22,17 +25,17 @@
 
 **重要: ユーザーから作業指示を受けたら、独自調査を行わずに直ちに `/work` を呼ぶこと。調査は `/work` 内で行う。**
 
-- **work.md**: ユーザーは常にこれを呼ぶ。ゲート確認・ワークスペース管理・現状調査・ルーティング判定を行い、task.md または patch.md へ委譲する。
-  - docs 変更不要 → patch.md を Read して patch フロー（issue/PR なし、branch + commit → ユーザーが ff-merge）
-  - docs 変更あり → task.md を Read して task フロー（issue 自動生成 → 実装 → ドラフト PR 作成 → /docs-sync へ引き継ぎ）
-- **task.md**: docs 変更を伴う実装専用。work.md から Read 経由で呼ばれる。
-- **patch.md**: ドキュメント変更を伴わない軽微な修正専用。work.md から Read 経由で呼ばれる。
-- **docs-sync.md**: git diff を事実として docs を最小更新し、ドラフト PR を公開する。
-- **init-docs.md**: リポジトリ実態の全体把握と設計ドキュメント再構築。docs-sync が説明不能になった時点で呼ぶ。
+- **work.md**: 実装作業の入口。preflight・ワークスペース管理・現状調査・ルーティング判定を行い、task.md または patch.md へ委譲する（`agenda` issue は mtg.md へ）。
+- **patch.md**: docs 変更を伴わない軽微な修正専用。issue は作らない。プラン承認後に branch + commit → PR → CI → squash merge → ローカル `main` 同期まで進む。docs 変更が必要になった場合や範囲が広がった場合は task フローへ昇格する。
+- **task.md**: issue に紐づく実装と、docs 変更を伴う実装。プラン承認後に issue 作成（未作成の場合）→ 実装 → `/docs-sync` → Ready PR → レビュー → squash merge まで進む。
+- **docs-sync.md**: git diff を事実として docs を最小更新する。push・PR 作成は行わない（`/git-pr` が担う）。
+- **init-docs.md**: リポジトリ実態の全体把握と設計ドキュメント再構築。docs-sync の HARD STOP 時は doc-only で自動実行される。
 
 ## ルーティング判定の基準
 
-「この変更で `docs/*` への追加・変更・削除が必要か？」— Yes なら task フロー、No なら patch フロー。
+1. `agenda` label の issue → `/mtg`
+2. issue 番号の指定あり → docs 変更の有無によらず task フロー
+3. issue 番号の指定なし → 「この変更で `docs/*` への追加・変更・削除が必要か？」— Yes なら task フロー、No なら patch フロー
 
 ## 重要な制約
 
