@@ -17,7 +17,7 @@
 - `hooks/`: git の `core.hooksPath` に設定するフック。ロジックは持たず `scripts/` を呼び出す
 - `scripts/check-sensitive/`: 機密情報スキャナ本体（Python 3.10+）
 - `tests/install.sh`: インストーラーの隔離テスト（実行: `./tests/install.sh`）。それ以外の自動テストはない
-- ビルドステップなし。CI 未設定
+- ビルドステップなし。PR では `.github/workflows/ci-gate.yml` が実行される。登録ジョブは0件で、製品テストはローカルで実行する。
 
 詳細: `docs/L1_project/repository_structure.md`
 

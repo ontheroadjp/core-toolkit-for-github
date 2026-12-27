@@ -31,8 +31,7 @@ python3 scripts/check-sensitive/check-sensitive.py --files scripts/check-sensiti
 
 根拠: `scripts/check-sensitive/.check-sensitive-ignore:6`
 
-## 未確認事項
+## PR ゲート
 
-| 項目 | 理由 | 確認手順 |
-|---|---|---|
-| CI パイプライン | `.github/` ディレクトリが存在しない | GitHub リポジトリの Actions タブを確認 |
+PR では `.github/workflows/ci-gate.yml` が実行される。登録ジョブは0件で、製品テストはローカルで実行する。
+GitHub Actions で `ci-gate` の結果を確認し、インストーラーは `./tests/install.sh` で検証する。
