@@ -12,7 +12,7 @@
 |---|---|---|
 | 言語 | Bash, Python 3.10+ | `README.md:43-44`, `hooks/pre-commit:1`, `scripts/check-sensitive/check-sensitive.py:1` |
 | パッケージマネージャ | なし（外部依存ゼロ） | `scripts/check-sensitive/README.md:62-97` |
-| CI/CD | 未設定 | `.github/` ディレクトリが存在しない |
+| CI/CD | PR ゲート（登録0件） | `.github/workflows/ci-gate.yml` |
 | テスト | 専用フレームワークなし。シェルスクリプトでインストーラーを検証 | `tests/install.sh` |
 
 ## 実装済み機能
