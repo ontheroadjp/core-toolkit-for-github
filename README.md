@@ -9,6 +9,7 @@ Each script lives in its own directory under `scripts/` with a dedicated README.
 | Script | Description |
 |---|---|
 | [check-sensitive](scripts/check-sensitive/) | Detect secrets, credentials, and sensitive data before committing |
+| [clean-workspace](scripts/clean-workspace.sh) | Confirm staged files (or pass `--yes`), split into logical commits via an agent, and deliver to `main` via PR |
 | [install-delta](scripts/install-delta/install-delta.sh) | Optionally install delta and configure it as Git's pager |
 
 ## Hooks

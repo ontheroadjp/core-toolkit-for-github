@@ -8,13 +8,15 @@ core-toolkit-for-github/
 │   ├── pre-push                    # push 前: WIP コミットをブロック
 │   └── post-merge                  # マージ後: リマインダー表示
 │
-├── scripts/                        # フックから呼ばれるスクリプト群
+├── scripts/                        # フックおよびワークフロー用スクリプト群
+│   ├── clean-workspace.sh          # ステージ済み変更の論理コミット分割・PR 配送
 │   └── check-sensitive/
 │       ├── check-sensitive.py      # 機密情報スキャナ（メイン実装）
 │       ├── .check-sensitive-ignore # スキャン除外パターン定義
 │       └── README.md               # check-sensitive の仕様・gitleaks 比較
 │
 ├── tests/
+│   ├── clean-workspace.sh          # clean-workspace.sh の隔離テスト
 │   └── install.sh                  # インストーラーの隔離テスト
 │
 ├── .claude/
@@ -42,9 +44,9 @@ git の `core.hooksPath` に設定するフック本体。フック自体はロ�
 根拠: `scripts/check-sensitive/check-sensitive.py:217-235`
 
 ### `tests/`
-実ユーザーのグローバル Git 設定を変更しないよう、`GIT_CONFIG_GLOBAL` を一時ファイルへ向けてインストーラーを検証する。
+実ユーザーのグローバル Git 設定や外部環境を変更しない隔離テストを配置する。`tests/install.sh` は `GIT_CONFIG_GLOBAL` を一時ファイルへ向けてインストーラーを検証し、`tests/clean-workspace.sh` は一時リポジトリと外部コマンドスタブで `scripts/clean-workspace.sh` を検証する。
 
-根拠: `tests/install.sh:19-35`
+根拠: `tests/install.sh:19-35`, `tests/clean-workspace.sh:1-106`
 
 ### `.check-sensitive-ignore`
 `fnmatch` 形式のグロブパターン。スキャナ自身（`check-sensitive.py`）と `*.example` がデフォルトで登録済み。
