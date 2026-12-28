@@ -34,4 +34,4 @@ python3 scripts/check-sensitive/check-sensitive.py --files scripts/check-sensiti
 ## PR ゲート
 
 PR では `.github/workflows/ci-gate.yml` が実行される。登録ジョブは0件で、製品テストはローカルで実行する。
-GitHub Actions で `ci-gate` の結果を確認し、インストーラーは `./tests/install.sh` で検証する。
+GitHub Actions で `ci-gate` の結果を確認し、ローカルではインストーラーを `./tests/install.sh`、`clean-workspace.sh` を `./tests/clean-workspace.sh` で検証する。

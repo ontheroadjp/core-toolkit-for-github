@@ -6,7 +6,9 @@
 
 実行前に Git コマンドと `hooks/` ディレクトリの存在を確認する。設定後は `core.hooksPath` を再取得して期待値と一致することを検証し、設定されたパスを標準出力へ表示する。不足または不一致がある場合はエラーメッセージを標準エラーへ出力し、終了コード `1` で終了する。
 
-フック設定の検証後に `scripts/install-delta/install-delta.sh` を実行する。初回も再実行時も同じ `core.hooksPath` を設定する。
+フック設定の検証後に `$HOME/.local/bin` を作成（`mkdir -p`）し、`scripts/clean-workspace.sh` の絶対パスを指すシンボリックリンク `$HOME/.local/bin/cws` を作成する。同一ターゲットのシンボリックリンクが既に存在する場合は変更せずスキップし、その他の既存エントリ（通常ファイル・ディレクトリ・別ターゲットまたは壊れたシンボリックリンクを含む）がある場合は上書きせず標準エラーへ英語の警告を出してスキップする（`msg` には一切触れない）。
+
+続けて `scripts/install-delta/install-delta.sh` を実行する。初回も再実行時も同じ `core.hooksPath` と `cws` シンボリックリンクを維持する。
 
 根拠: `install.sh`
 
@@ -92,6 +94,37 @@ python3 check-sensitive.py --files file1 [file2 ...]
 - `2`: 引数エラー
 
 根拠: `check-sensitive.py:233-236`
+
+---
+
+## clean-workspace.sh
+
+エントリポイント: `scripts/clean-workspace.sh`
+
+`main` ブランチ上のステージ済み変更をエージェント（`claude` / `codex` / `agy`）で論理コミット単位に分割し、一時ブランチ `clean-workspace` への push・PR 作成・`ci-gate` 待機・マージ・ローカル `main` 更新までを実行する。
+
+### CLI インターフェース
+
+```
+clean-workspace.sh [--agent claude|codex|agy] [--yes]
+```
+
+- `--agent`: 分割に使うエージェント CLI（既定: `claude`）
+- `--yes`: ステージ済みファイル一覧の表示とコミット確認プロンプトのみをスキップする（他のオプションおよびステージ済み変更がない場合の挙動・出力は維持）
+- 上記以外の引数を渡した場合はヘッダの使用法を表示して終了コード `0` で終了する
+
+### コミット前確認フロー
+
+ステージ済み変更がある場合、エージェント呼び出し前にリポジトリ全体のステージ済みファイル一覧（`Files to be committed:`）と英語の確認プロンプト `Commit these files? [y/n]: ` を表示する（`--yes` 指定時は省略）。
+
+- 小文字の `y`: 従来どおりエージェント呼び出し・コミット・PR 配送へ進む
+- 小文字の `n`: `Stopped. Nothing was committed.` を表示して終了コード `0` で停止する（エージェント呼び出し・コミットを行わずインデックスを保持）
+- その他の入力（大文字 `Y`/`N`・空行を含む）: `Please enter y or n.` を表示して再入力を促す
+- 標準入力の EOF: `clean-workspace: stopped, nothing was committed` を標準エラーへ出力し終了コード `1` で停止する（コミットを行わずインデックスを保持）
+
+ステージ済み変更がない場合は確認プロンプトを表示せず、未送信コミットがあればそのまま配送を続行し、なければエラー終了する。
+
+根拠: `scripts/clean-workspace.sh:1-138`
 
 ---
 

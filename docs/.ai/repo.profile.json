@@ -9,6 +9,8 @@
   ],
   "commands": {
     "test:ci": "./tests/install.sh </dev/null",
+    "test:clean-workspace": "./tests/clean-workspace.sh",
+    "clean_workspace": "./scripts/clean-workspace.sh",
     "scan_standalone": "python3 scripts/check-sensitive/check-sensitive.py",
     "scan_recursive": "python3 scripts/check-sensitive/check-sensitive.py -r [directory]",
     "scan_files": "python3 scripts/check-sensitive/check-sensitive.py --files [file...]",
