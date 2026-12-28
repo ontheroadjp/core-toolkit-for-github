@@ -29,9 +29,9 @@ core-toolkit-for-github/
 ## 各ディレクトリの責務
 
 ### `install.sh`
-スクリプト自身の位置から `hooks/` の絶対パスを解決し、グローバルの `core.hooksPath` に設定する。Git と `hooks/` の存在確認、および設定後の値の検証を行う。
+スクリプト自身の位置から `hooks/` の絶対パスを解決し、グローバルの `core.hooksPath` に設定する。Git と `hooks/` の存在確認、設定後の値の検証に加え、`~/.local/bin/cws` から `scripts/clean-workspace.sh` へのシンボリックリンクを安全に作成する。
 
-根拠: `install.sh:9-24`
+根拠: `install.sh:9-58`
 
 ### `hooks/`
 git の `core.hooksPath` に設定するフック本体。フック自体はロジックを持たず、`scripts/` 以下のスクリプトを呼び出す薄いラッパーとなっている。

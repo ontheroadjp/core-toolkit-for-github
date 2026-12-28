@@ -6,7 +6,9 @@
 
 実行前に Git コマンドと `hooks/` ディレクトリの存在を確認する。設定後は `core.hooksPath` を再取得して期待値と一致することを検証し、設定されたパスを標準出力へ表示する。不足または不一致がある場合はエラーメッセージを標準エラーへ出力し、終了コード `1` で終了する。
 
-フック設定の検証後に `scripts/install-delta/install-delta.sh` を実行する。初回も再実行時も同じ `core.hooksPath` を設定する。
+フック設定の検証後に `$HOME/.local/bin` を作成（`mkdir -p`）し、`scripts/clean-workspace.sh` の絶対パスを指すシンボリックリンク `$HOME/.local/bin/cws` を作成する。同一ターゲットのシンボリックリンクが既に存在する場合は変更せずスキップし、その他の既存エントリ（通常ファイル・ディレクトリ・別ターゲットまたは壊れたシンボリックリンクを含む）がある場合は上書きせず標準エラーへ英語の警告を出してスキップする（`msg` には一切触れない）。
+
+続けて `scripts/install-delta/install-delta.sh` を実行する。初回も再実行時も同じ `core.hooksPath` と `cws` シンボリックリンクを維持する。
 
 根拠: `install.sh`
 
