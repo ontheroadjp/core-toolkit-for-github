@@ -16,9 +16,9 @@ cd core-toolkit-for-github
 git config --global core.hooksPath
 ```
 
-`install.sh` は実行位置に依存せず、スクリプト自身と同じリポジトリの `hooks/` を絶対パスに解決して設定する。
+`install.sh` は実行位置に依存せず、スクリプト自身と同じリポジトリの `hooks/` を絶対パスに解決して設定する。あわせて `~/.local/bin/cws` に `scripts/clean-workspace.sh` の絶対パスを指すシンボリックリンクを作成する（`~/.local/bin` がなければ作成、同一シンボリックリンクはスキップ、壊れたリンクを含む他の既存エントリは警告して上書きしない、`msg` には触れない）。
 
-根拠: `README.md:19-38`, `install.sh:11-24`
+根拠: `README.md:20-50`, `install.sh:11-58`
 
 ## 要件
 
@@ -56,13 +56,15 @@ git config --global --unset core.hooksPath
 
 スクリプトはインタプリタ言語（Shell/Python）のため、ビルドステップは存在しない。
 
-インストーラーの構文チェックとテスト:
+構文チェックと隔離テスト:
 
 ```bash
 sh -n install.sh tests/install.sh
+bash -n scripts/clean-workspace.sh tests/clean-workspace.sh
 ./tests/install.sh
+./tests/clean-workspace.sh
 ```
 
-テストは `GIT_CONFIG_GLOBAL` を一時ファイルへ向けるため、実ユーザーのグローバル Git 設定を変更しない。
+各テストは一時ディレクトリ上の隔離 `HOME`・`GIT_CONFIG_GLOBAL`・一時 Git リポジトリを使用するため、実ユーザーのグローバル Git 設定や `~/.local/bin` を変更しない。
 
-根拠: `tests/install.sh:19-35`
+根拠: `tests/install.sh:19-165`, `tests/clean-workspace.sh:1-106`
